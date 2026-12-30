@@ -1,0 +1,9 @@
+build/
+FPSBoost.xcodeproj/
+FPSBoost/Info.plist
+DerivedData/
+*.xcuserstate
+.DS_Store
+
+.freebuff/
+FPSBoost-unsigned.ipa
