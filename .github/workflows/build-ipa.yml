@@ -20,12 +20,13 @@ jobs:
 
       - name: Build archive (unsigned)
         run: |
+          set -o pipefail
           xcodebuild \
-            -project FPSBoost.xcodeproj \
-            -scheme FPSBoost \
+            -project FPSBooster.xcodeproj \
+            -scheme FPSBooster \
             -configuration Release \
             -sdk iphoneos \
-            -archivePath build/FPSBoost.xcarchive \
+            -archivePath build/FPSBooster.xcarchive \
             archive \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -35,11 +36,11 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -R build/FPSBoost.xcarchive/Products/Applications/FPSBoost.app Payload/
-          zip -r -q FPSBoost-unsigned.ipa Payload
+          cp -R build/FPSBooster.xcarchive/Products/Applications/FPSBooster.app Payload/
+          zip -r -q FPSBooster-unsigned.ipa Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FPSBoost-unsigned-ipa
-          path: FPSBoost-unsigned.ipa
+          name: FPSBooster-unsigned-ipa
+          path: FPSBooster-unsigned.ipa

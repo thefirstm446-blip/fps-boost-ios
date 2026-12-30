@@ -1,15 +1,17 @@
 import SwiftUI
 
 @main
-struct FPSBoostApp: App {
+struct FPSBoosterApp: App {
     @StateObject private var monitor = DeviceMonitor()
-    @StateObject private var booster = BoostManager()
+    @StateObject private var gameMode = GameModeManager()
+    @StateObject private var store = ReportStore()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(monitor)
-                .environmentObject(booster)
+                .environmentObject(gameMode)
+                .environmentObject(store)
                 .preferredColorScheme(.dark)
         }
     }

@@ -1,72 +1,89 @@
-# FPS Boost (iOS — ติดตั้งผ่าน ESign)
+# FPS Booster — iOS FPS BOOSTER (Ultimate Gaming Optimizer)
 
-แอป Boost เครื่องแบบ native (SwiftUI) สำหรับ iPhone ทำเป็นไฟล์ IPA ไม่ต้องใช้ Mac ก็สร้าง IPA ได้ผ่าน GitHub Actions
+แอป SwiftUI สำหรับ iPhone (iOS 16+) ทำงานในเครื่อง 100% ไม่มีเซิร์ฟเวอร์ ไม่ใช้ API ส่วนตัว ไม่แก้ไฟล์ระบบ ไม่ต้อง Jailbreak สร้างเป็นไฟล์ IPA ไม่เซ็นชื่อผ่าน GitHub Actions แล้วนำไปเซ็นและติดตั้งด้วย ESign
 
-## ดาวน์โหลด IPA สำเร็จรูป (สำหรับ iPhone)
+## ดาวน์โหลด IPA (สำหรับติดตั้งผ่าน ESign)
 
-ลิงก์ดาวน์โหลดตรง (ไม่ต้องล็อกอิน):
+ลิงก์ตรง (ไม่ต้องล็อกอิน):
 
-https://github.com/thefirstm446-blip/fps-boost-ios/releases/latest/download/FPSBoost-unsigned.ipa
-
-1. เปิดลิงก์นี้ใน Safari บน iPhone → กดดาวน์โหลด
-2. แตะไฟล์ที่ดาวน์โหลด → แชร์ → เปิดใน **ESign**
-3. ใน ESign: เซ็นด้วย Apple ID ของคุณ → ติดตั้ง
-
-## แอปทำอะไรได้จริง
-
-- วัด FPS ของหน้าจอแบบสด และแสดง Hz สูงสุดที่จอเครื่องรองรับ (60 / 90 / 120 Hz)
-- ปุ่ม **BOOST NOW**: ล้างแคชและไฟล์ชั่วคราวของแอป แล้วรายงาน MB ที่ล้างได้
-- เช็กสถานะเครื่องแบบสด: โหมดประหยัดพลังงาน, ความร้อนเครื่อง, Reduce Motion/Transparency, Background App Refresh, RAM, พื้นที่ว่าง
-- ให้คะแนน "คะแนนความพร้อม" 0–100 และรายการ Boost 6 ข้อ พร้อมปุ่ม "ตั้งค่า" เปิดไปหน้าตั้งค่าที่เกี่ยวข้อง
-- มีคำแนะนำในเกมสำหรับตั้งค่าเฟรมเรตสูงสุด
-
-## สิ่งที่ทำไม่ได้ (ข้อจำกัดของ iOS ปกติ ไม่เจลเบรก)
-
-- แอปในแซนด์บ็อกซ์แก้ค่าของเกมอื่นหรือค่าระบบเครื่องไม่ได้
-- แอปนี้ปิดแอปเบื้องหลังหรือปลดล็อกเฟรมในเกมให้เองไม่ได้
-- ถ้าเกมล็อกไว้ 60 FPS ต้องไปแก้ไฟล์เกม/ฉีด tweak ของเกมนั้นเอง (เสี่ยงแบน)
-
-## วิธีสร้าง IPA ฟรีผ่าน GitHub Actions (ไม่ต้องมี Mac)
-
-1. สมัคร/เข้าสู่ระบบ GitHub ที่ github.com
-2. สร้าง repository ใหม่ (Private ก็ได้) เช่นชื่อ `fps-boost-ios`
-3. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ขึ้น repo (ลากทั้งโฟลเดอร์ รวมโฟลเดอร์ซ่อน `.github`)
-4. ไปที่แท็บ **Actions** → เลือก workflow **Build unsigned IPA** → กด **Run workflow**
-5. รอประมาณ 3–6 นาที → เปิด run ที่เสร็จแล้ว → ดาวน์โหลด artifact **FPSBoost-unsigned-ipa**
-6. แตกไฟล์ zip จะได้ `FPSBoost-unsigned.ipa`
+**https://github.com/thefirstm446-blip/fps-boost-ios/releases/download/v2.0/FPSBooster-unsigned.ipa**
 
 ## วิธีติดตั้งผ่าน ESign
 
-1. เปิด ESign → กด **+** / นำเข้าไฟล์ → เลือก `FPSBoost-unsigned.ipa`
-2. เลือกไฟล์ IPA → **เซ็นชื่อ (Sign)** ด้วย Apple ID หรือใบรับรองของคุณ
-3. กดติดตั้ง → เปิดแอป **FPS Boost**
-4. ถ้าเครื่องขึ้น "ยังไม่เชื่อใจนักพัฒนา": ไปที่ ตั้งค่า → ทั่วไป → VPN และการจัดการอุปกรณ์ → เชื่อใจใบรับรอง
+1. เปิดลิงก์ด้านบนใน **Safari** บน iPhone แล้วกด Download จะได้ไฟล์ `FPSBooster-unsigned.ipa`
+2. แตะไฟล์ในแอป Files → Share → เปิดใน ESign (หรือเปิด ESign แล้วกดนำเข้าไฟล์)
+3. ใน ESign แตะไฟล์ IPA → **Sign** เซ็นด้วย Apple ID ของคุณ → ติดตั้ง
+4. ครั้งแรกที่เปิดแอป: Settings → General → VPN & Device Management → เชื่อใจใบรับรอง
+5. บัญชีฟรีต้องเซ็นใหม่ทุก 7 วัน
 
-หมายเหตุ: IPA สร้างแบบไม่เซ็นชื่อ ต้องให้ ESign เซ็นด้วยบัญชี Apple ID ของคุณเอง (ฟรีเซ็นได้ 7 วัน ต้องเซ็นใหม่เมื่อหมดอายุ)
+## แอปทำอะไรได้จริง
 
-## วิธีสร้างบน Mac (ทางเลือก)
+- **Dashboard**: โลโก้ FPS BOOSTER, ชื่อรุ่นเครื่อง, สถานะระบบ, Performance Overview 4 การ์ด (คะแนนความพร้อม / แบตเตอรี่ / เครือข่าย / พื้นที่ว่าง), อัตรารีเฟรชหน้าจอพร้อมกราฟ, Game Mode, Optimization Center, One-Tap Optimization, Optimization Report
+- **Game Mode**: กด START แล้วตรวจตามลำดับจริง: โฟกัสเกม (ผ่าน Shortcut ของผู้ใช้) → การแจ้งเตือน → แบตเตอรี่ → โหมดประหยัดพลังงาน → พื้นที่จัดเก็บ → เครือข่าย (ping จริง) → ความร้อน → สรุปสิ่งที่ปรับให้จริง (ล้างแคชของแอป + ปิดการล็อกหน้าจออัตโนมัติ) กด END เพื่อคืนค่าการล็อกหน้าจอและสรุปผล
+- **Optimization Center**: 4 หมวด Performance / Battery Optimization / Gaming Network / Thermal Protection พร้อมค่าที่วัดสดและคำแนะนำทีละข้อ
+- **One-Tap Optimization**: ปุ่ม OPTIMIZE NOW ตรวจเครื่องจริง แสดงรายการแนะนำให้เลือก แล้วดำเนินการเฉพาะที่เลือก พร้อมสรุปผลและเปิดหน้าตั้งค่าที่เกี่ยวข้อง
+- **Optimization Report**: เก็บรายงานย้อนหลัง แยกชัดระหว่าง "ตรวจแล้ว" / "ปรับเปลี่ยนจริง" / "ต้องให้ผู้ใช้ทำเอง"
+- **คู่มือ**: ขอบเขตที่ทำได้/ทำไม่ได้ วิธีตั้ง Shortcut โฟกัสเกม และวิธีติดตั้งผ่าน ESign
 
-```bash
-brew install xcodegen
-cd "FPS Boost iOS"
-xcodegen generate
-open FPSBoost.xcodeproj
-```
+## สิ่งที่ทำได้จริงทางเทคนิค
 
-จากนั้นเลือก Team แล้ว Run ลงเครื่อง
+- ล้างแคช URLCache + ไฟล์ใน Cache/Temp ของแอปเอง แล้วรายงาน MB ที่ล้างได้จริง
+- ปิด/คืน `isIdleTimerDisabled` ระหว่าง Game Mode (กันจอดับ)
+- เปิด Shortcut `FPS Game Mode` / `FPS Game Mode Off` ผ่าน URL scheme `shortcuts://run-shortcut` (ผู้ใช้สร้าง Shortcut เองในแอป Shortcuts เพื่อตั้งโฟกัส)
+- เปิดหน้าตั้งค่า iOS ที่เกี่ยวข้องผ่าน `UIApplication.open` (ค่า `App-prefs:` อาจไม่ทำงานทุกเวอร์ชัน จะ fallback ไปหน้าตั้งค่าของแอป)
+- วัดค่าจริง: CADisplayLink refresh rate, แบตเตอรี่, thermal state, RAM ที่แอปใช้, พื้นที่จาก filesystem, NWPathMonitor, ping HTTPS จริง, สถานะแจ้งเตือน, Reduce Motion/Transparency, Background App Refresh, ความสว่างจอ
+
+## สิ่งที่ทำแทนไม่ได้ (ข้อจำกัดของ iOS ปกติ)
+
+- แอปในแซนด์บ็อกซ์ปิดแอปอื่นหรือคืน RAM ให้เกมไม่ได้
+- เพิ่ม FPS เกินกว่าที่เกม/ฮาร์ดแวร์ทำได้ หรือปลดล็อกเฟรมในเกมไม่ได้
+- เปิด/ปิดโฟกัสเองโดยตรงไม่ได้ (iOS ไม่มี API) ต้องผ่าน Shortcut ที่ผู้ใช้สร้าง
+- ตัวเลข Hz คืออัตรารีเฟรชของหน้าจอแอปนี้ ไม่ใช่ FPS ของเกม
+
+## ตั้ง Shortcut โฟกัสเกม (ทำครั้งเดียว)
+
+1. เปิดแอป Shortcuts → สร้าง Shortcut ใหม่ ตั้งชื่อ `FPS Game Mode`
+2. เพิ่มแอ็กชัน "ตั้งโฟกัส" (Set Focus) เลือกโฟกัสเกม ตั้งเป็น "เปิดจนกว่าจะปิด"
+3. สร้างอีกอันชื่อ `FPS Game Mode Off` เพิ่มแอ็กชัน "ตั้งโฟกัส" ตั้งเป็น "ปิด"
+4. กลับมาที่แอปนี้ กด START GAME MODE
 
 ## โครงสร้างโปรเจกต์
 
 ```
-FPS Boost iOS/
-├─ project.yml                  # ตั้งค่าโปรเจกต์ XcodeGen
-├─ .github/workflows/build-ipa.yml  # สร้าง unsigned IPA อัตโนมัติ
-└─ FPSBoost/
-   ├─ FPSBoostApp.swift         # entry point
-   ├─ Theme.swift               # สีและธีม
-   ├─ DeviceMonitor.swift       # วัด FPS + สถานะเครื่อง
-   ├─ BoostManager.swift        # ล้างแคช + เปิดหน้าตั้งค่า
-   ├─ BoostLogic.swift          # รายการ Boost + คะแนนความพร้อม
-   ├─ ContentView.swift         # หน้าจอแอป
-   └─ Assets.xcassets/AppIcon  # ไอคอนแอป
+iOS Project/
+├─ project.yml                         # ตั้งค่าโปรเจกต์ XcodeGen
+├─ .github/workflows/build-ipa.yml     # build unsigned IPA อัตโนมัติ
+└─ FPSBooster/
+   ├─ FPSBoosterApp.swift              # entry point
+   ├─ Theme.swift                      # ธีมและคอมโพเนนต์ UI (glass card, glow button, ring, sparkline)
+   ├─ Models.swift                     # โมเดลข้อมูล, SettingTarget, รายงาน
+   ├─ DeviceMonitor.swift              # วัดสถานะเครื่องจริง + ping + network
+   ├─ SystemActions.swift              # ล้างแคช, เปิด Settings, รัน Shortcut
+   ├─ OptimizationEngine.swift         # คะแนนความพร้อม + คำแนะนำทั้งหมด
+   ├─ GameModeManager.swift            # ลำดับ START/END Game Mode
+   ├─ ReportStore.swift                # เก็บรายงานใน UserDefaults
+   ├─ ContentView.swift                # แท็บหลัก + แถบนำทาง
+   ├─ DashboardView.swift              # หน้าหลัก
+   ├─ GameSessionView.swift            # หน้า Game Mode ระหว่างเล่น/สรุป
+   ├─ OptimizeView.swift               # One-Tap Optimization
+   ├─ CategoryDetailView.swift         # หน้ารายละเอียด 4 หมวด
+   ├─ ReportView.swift                 # หน้ารายงาน
+   ├─ GuideView.swift                  # คู่มือและข้อจำกัด
+   └─ Assets.xcassets                  # ไอคอนแอป
 ```
+
+## Build เองบน Mac (ทางเลือก)
+
+```bash
+brew install xcodegen
+cd "iOS Project"
+xcodegen generate
+open FPSBooster.xcodeproj
+```
+
+เลือก Team แล้ว Run ลงเครื่อง
+
+## ประวัติเวอร์ชัน
+
+- **v2.0**: สร้างใหม่ทั้งแอปตามสเปก FPS BOOSTER (Game Mode, Optimization Center 4 หมวด, One-Tap, Report, คู่มือ) ธีม Dark Gaming / Electric Cyan
+- **v1.0**: แอป FPS Boost เวอร์ชันแรก (วัด Hz, ล้างแคช, คะแนนความพร้อม)
