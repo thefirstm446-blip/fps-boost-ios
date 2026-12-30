@@ -40,14 +40,17 @@ final class GameModeManager: ObservableObject {
         let before = OptimizationEngine.score(for: monitor)
         startScore = before
 
-        // 1. Game Focus (via user's Shortcut)
+        // 1. Game Focus (optional, only when the user turned on Shortcut automation)
         let shortcutsOK = SystemActions.shortcutsInstalled
-        let focusLaunched = shortcutsOK ? SystemActions.runShortcut(named: GameModeManager.startShortcutName) : false
+        let autoRun = SystemActions.shortcutAutoRunEnabled
+        let focusLaunched = autoRun ? SystemActions.runShortcutIfEnabled(named: GameModeManager.startShortcutName) : false
         let focusDetail: String
         if focusLaunched {
             focusDetail = "ส่งคำสั่ง Shortcut \"\(GameModeManager.startShortcutName)\" แล้ว ถ้าสร้าง Shortcut นี้ไว้ ระบบจะเปิดโฟกัสเกมให้อัตโนมัติ"
+        } else if !autoRun {
+            focusDetail = "ไม่ได้เปิดใช้ Shortcut อัตโนมัติ แอปจึงไม่เด้งออกไปแอปอื่น เปิดโฟกัสเกมเองจาก Control Center ถ้าจะให้แอปสั่ง Shortcut ให้เปิดสวิตช์ในแท็บคู่มือก่อน"
         } else if shortcutsOK {
-            focusDetail = "ไม่พบ Shortcut \"\(GameModeManager.startShortcutName)\" หรือยังไม่ได้สร้าง ดูวิธีสร้างได้ที่แท็บคู่มือ"
+            focusDetail = "ไม่ได้ส่งคำสั่ง Shortcut \"\(GameModeManager.startShortcutName)\" ตรวจว่าสร้าง Shortcut ชื่อนี้ไว้แล้ว หรือปิดสวิตช์ Shortcut อัตโนมัติในแท็บคู่มือ"
         } else {
             focusDetail = "ไม่พบแอป Shortcuts บนเครื่องนี้ เปิดโฟกัสเกมด้วยตนเองจาก Control Center"
         }
@@ -265,8 +268,7 @@ final class GameModeManager: ObservableObject {
         UIApplication.shared.isIdleTimerDisabled = false
 
         var changed: [String] = ["คืนค่าการล็อกหน้าจออัตโนมัติเป็นปกติแล้ว"]
-        if SystemActions.shortcutsInstalled {
-            SystemActions.runShortcut(named: GameModeManager.endShortcutName)
+        if SystemActions.runShortcutIfEnabled(named: GameModeManager.endShortcutName) {
             changed.append("ส่งคำสั่ง Shortcut \"\(GameModeManager.endShortcutName)\" เพื่อปิดโฟกัส (ถ้าสร้างไว้)")
         }
 

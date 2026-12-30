@@ -19,7 +19,7 @@
 ## แอปทำอะไรได้จริง
 
 - **Dashboard**: โลโก้ FPS BOOSTER, ชื่อรุ่นเครื่อง, สถานะระบบ, Performance Overview 4 การ์ด (คะแนนความพร้อม / แบตเตอรี่ / เครือข่าย / พื้นที่ว่าง), อัตรารีเฟรชหน้าจอพร้อมกราฟ, Game Mode, Optimization Center, One-Tap Optimization, Optimization Report
-- **Game Mode**: กด START แล้วตรวจตามลำดับจริง: โฟกัสเกม (ผ่าน Shortcut ของผู้ใช้) → การแจ้งเตือน → แบตเตอรี่ → โหมดประหยัดพลังงาน → พื้นที่จัดเก็บ → เครือข่าย (ping จริง) → ความร้อน → สรุปสิ่งที่ปรับให้จริง (ล้างแคชของแอป + ปิดการล็อกหน้าจออัตโนมัติ) กด END เพื่อคืนค่าการล็อกหน้าจอและสรุปผล
+- **Game Mode**: กด START แล้วตรวจตามลำดับจริง: โฟกัสเกม (ไม่บังคับ ผ่าน Shortcut ของผู้ใช้) → การแจ้งเตือน → แบตเตอรี่ → โหมดประหยัดพลังงาน → พื้นที่จัดเก็บ → เครือข่าย (ping จริง) → ความร้อน → สรุปสิ่งที่ปรับให้จริง (ล้างแคชของแอป + ปิดการล็อกหน้าจออัตโนมัติ) กด END เพื่อคืนค่าการล็อกหน้าจอและสรุปผล
 - **Optimization Center**: 4 หมวด Performance / Battery Optimization / Gaming Network / Thermal Protection พร้อมค่าที่วัดสดและคำแนะนำทีละข้อ
 - **One-Tap Optimization**: ปุ่ม OPTIMIZE NOW ตรวจเครื่องจริง แสดงรายการแนะนำให้เลือก แล้วดำเนินการเฉพาะที่เลือก พร้อมสรุปผลและเปิดหน้าตั้งค่าที่เกี่ยวข้อง
 - **Optimization Report**: เก็บรายงานย้อนหลัง แยกชัดระหว่าง "ตรวจแล้ว" / "ปรับเปลี่ยนจริง" / "ต้องให้ผู้ใช้ทำเอง"
@@ -29,7 +29,7 @@
 
 - ล้างแคช URLCache + ไฟล์ใน Cache/Temp ของแอปเอง แล้วรายงาน MB ที่ล้างได้จริง
 - ปิด/คืน `isIdleTimerDisabled` ระหว่าง Game Mode (กันจอดับ)
-- เปิด Shortcut `FPS Game Mode` / `FPS Game Mode Off` ผ่าน URL scheme `shortcuts://run-shortcut` (ผู้ใช้สร้าง Shortcut เองในแอป Shortcuts เพื่อตั้งโฟกัส)
+- เปิด Shortcut `FPS Game Mode` / `FPS Game Mode Off` ผ่าน URL scheme `shortcuts://run-shortcut` เฉพาะเมื่อผู้ใช้เปิดสวิตช์ "ให้แอปสั่ง Shortcut อัตโนมัติ" ในแท็บคู่มือ (ค่าเริ่มต้นปิด แอปจะไม่เด้งออกไปแอป Shortcuts)
 - เปิดหน้าตั้งค่า iOS ที่เกี่ยวข้องผ่าน `UIApplication.open` (ค่า `App-prefs:` อาจไม่ทำงานทุกเวอร์ชัน จะ fallback ไปหน้าตั้งค่าของแอป)
 - วัดค่าจริง: CADisplayLink refresh rate, แบตเตอรี่, thermal state, RAM ที่แอปใช้, พื้นที่จาก filesystem, NWPathMonitor, ping HTTPS จริง, สถานะแจ้งเตือน, Reduce Motion/Transparency, Background App Refresh, ความสว่างจอ
 
@@ -45,7 +45,8 @@
 1. เปิดแอป Shortcuts → สร้าง Shortcut ใหม่ ตั้งชื่อ `FPS Game Mode`
 2. เพิ่มแอ็กชัน "ตั้งโฟกัส" (Set Focus) เลือกโฟกัสเกม ตั้งเป็น "เปิดจนกว่าจะปิด"
 3. สร้างอีกอันชื่อ `FPS Game Mode Off` เพิ่มแอ็กชัน "ตั้งโฟกัส" ตั้งเป็น "ปิด"
-4. กลับมาที่แอปนี้ กด START GAME MODE
+4. กลับมาที่แอปนี้ เปิดแท็บคู่มือ แล้วเปิดสวิตช์ "ให้แอปสั่ง Shortcut อัตโนมัติ"
+5. กด START GAME MODE (ถ้าไม่สร้าง Shortcut ก็ใช้แอปได้ปกติ แค่ต้องเปิดโฟกัสเองจาก Control Center)
 
 ## โครงสร้างโปรเจกต์
 
@@ -86,4 +87,5 @@ open FPSBooster.xcodeproj
 ## ประวัติเวอร์ชัน
 
 - **v2.0**: สร้างใหม่ทั้งแอปตามสเปก FPS BOOSTER (Game Mode, Optimization Center 4 หมวด, One-Tap, Report, คู่มือ) ธีม Dark Gaming / Electric Cyan
+- **v2.0 build 3**: Game Mode ไม่เด้งไปแอป Shortcuts อัตโนมัติอีกต่อไป (สวิตช์ Shortcut อัตโนมัติค่าเริ่มต้นปิด เปิดได้ในแท็บคู่มือ)
 - **v1.0**: แอป FPS Boost เวอร์ชันแรก (วัด Hz, ล้างแคช, คะแนนความพร้อม)

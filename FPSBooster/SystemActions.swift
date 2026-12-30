@@ -40,6 +40,21 @@ enum SystemActions {
 
     // MARK: - Shortcuts
 
+    /// ค่าเริ่มต้น = ปิด แอปจะไม่เด้งออกไปแอป Shortcuts เองจนกว่าผู้ใช้จะเปิดสวิตช์
+    static let shortcutAutoRunKey = "fpsbooster.shortcutAutoRun"
+
+    static var shortcutAutoRunEnabled: Bool {
+        get { UserDefaults.standard.bool(forKey: shortcutAutoRunKey) }
+        set { UserDefaults.standard.set(newValue, forKey: shortcutAutoRunKey) }
+    }
+
+    /// ส่งคำสั่ง Shortcut เฉพาะเมื่อผู้ใช้เปิดสวิตช์ไว้และมีแอป Shortcuts
+    @discardableResult
+    static func runShortcutIfEnabled(named name: String) -> Bool {
+        guard shortcutAutoRunEnabled, shortcutsInstalled else { return false }
+        return runShortcut(named: name)
+    }
+
     static var shortcutsInstalled: Bool {
         guard let url = URL(string: "shortcuts://") else { return false }
         return UIApplication.shared.canOpenURL(url)

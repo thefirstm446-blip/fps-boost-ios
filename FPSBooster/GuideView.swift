@@ -2,11 +2,12 @@ import SwiftUI
 
 struct GuideView: View {
     @EnvironmentObject var monitor: DeviceMonitor
+    @AppStorage("fpsbooster.shortcutAutoRun") private var shortcutAutoRun = false
 
     private let canDo: [String] = [
         "ล้างแคชและไฟล์ชั่วคราวของแอป FPS Booster เอง พร้อมรายงาน MB ที่ล้างได้จริง",
         "ปิดการล็อกหน้าจออัตโนมัติระหว่าง Game Mode และคืนค่าเมื่อจบ",
-        "ส่งคำสั่งเปิด/ปิดโฟกัสผ่าน Shortcut ที่คุณสร้างชื่อ \"FPS Game Mode\" และ \"FPS Game Mode Off\"",
+        "ส่งคำสั่งเปิด/ปิดโฟกัสผ่าน Shortcut ที่คุณสร้างชื่อ \"FPS Game Mode\" และ \"FPS Game Mode Off\" (ปิดไว้เป็นค่าเริ่มต้น เปิดได้ในแท็บคู่มือ)",
         "พาไปหน้าตั้งค่า iOS ที่เกี่ยวข้อง (เช่น แบตเตอรี่, Background App Refresh, Motion, Wi-Fi) แล้วแต่รุ่น iOS",
         "วัดสถานะจริง: อัตรารีเฟรชหน้าจอ, แบตเตอรี่, ความร้อน, RAM ที่แอปใช้, พื้นที่ว่าง, เครือข่าย, ping และสถานะแจ้งเตือน",
         "เก็บรายงานผลไว้ดูย้อนหลังในแท็บรายงาน"
@@ -102,7 +103,7 @@ struct GuideView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "moon.fill")
                         .foregroundColor(Theme.violet)
-                    Text("ตั้ง Shortcut โฟกัสเกม (ทำครั้งเดียว)")
+                    Text("โฟกัสเกมผ่าน Shortcut (ไม่บังคับ)")
                         .font(.system(size: 15, weight: .heavy, design: .rounded))
                         .foregroundColor(.white)
                         .fixedSize(horizontal: false, vertical: true)
@@ -110,11 +111,48 @@ struct GuideView: View {
                 stepRow(1, "เปิดแอป Shortcuts แล้วสร้าง Shortcut ใหม่ ตั้งชื่อว่า \"FPS Game Mode\"")
                 stepRow(2, "เพิ่มแอ็กชัน \"ตั้งโฟกัส\" (Set Focus) เลือกโฟกัสที่ต้องการ แล้วตั้งเป็น \"เปิดจนกว่าจะปิด\"")
                 stepRow(3, "สร้าง Shortcut อีกอันชื่อ \"FPS Game Mode Off\" เพิ่มแอ็กชัน \"ตั้งโฟกัส\" แล้วตั้งเป็น \"ปิด\"")
-                stepRow(4, "กลับมาที่แอปนี้ กด START GAME MODE ระบบจะส่งคำสั่งเริ่มโฟกัสให้ทันที และส่งคำสั่งปิดเมื่อกด END")
-                Text("ถ้าไม่ได้สร้าง Shortcut ไว้ แอปจะแจ้งเตือนและให้คุณเปิดโฟกัสเองจาก Control Center แทน")
-                    .font(.system(size: 11))
-                    .foregroundColor(Theme.textDim)
-                    .fixedSize(horizontal: false, vertical: true)
+                stepRow(4, "กลับมาที่แอปนี้ เปิดสวิตช์ด้านล่าง แล้วกด START GAME MODE ระบบจะส่งคำสั่งเริ่มโฟกัส และส่งคำสั่งปิดเมื่อกด END")
+                Toggle(isOn: $shortcutAutoRun) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("ให้แอปสั่ง Shortcut อัตโนมัติ")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundColor(.white)
+                        Text(shortcutAutoRun ? "เปิดอยู่ แอปจะเด้งไปแอป Shortcuts ตอน START และ END" : "ปิดอยู่ (ค่าเริ่มต้น) Game Mode ทำงานในแอปโดยไม่เด้งออกไปแอปอื่น")
+                            .font(.system(size: 11))
+                            .foregroundColor(Theme.textDim)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .tint(Theme.cyan)
+                if shortcutAutoRun {
+                    Button {
+                        SystemActions.runShortcut(named: GameModeManager.startShortcutName)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "play.circle.fill")
+                            Text("ทดสอบ FPS Game Mode")
+                        }
+                    }
+                    .buttonStyle(GhostButtonStyle(color: Theme.cyan))
+                    Button {
+                        SystemActions.runShortcut(named: GameModeManager.endShortcutName)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "stop.circle.fill")
+                            Text("ทดสอบ FPS Game Mode Off")
+                        }
+                    }
+                    .buttonStyle(GhostButtonStyle(color: Theme.cyan))
+                    Text("ถ้ายังไม่มี Shortcut ชื่อนี้ iOS จะขึ้น \"ไม่พบคำสั่งลัด\" ให้ปิดสวิตช์นี้ก่อน")
+                        .font(.system(size: 11))
+                        .foregroundColor(Theme.warn)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text("ถ้าปิดสวิตช์นี้ แอปจะไม่เปิดแอป Shortcuts เลย ให้เปิดโฟกัสเกมเองจาก Control Center")
+                        .font(.system(size: 11))
+                        .foregroundColor(Theme.textDim)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
     }

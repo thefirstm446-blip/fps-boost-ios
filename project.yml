@@ -17,7 +17,7 @@ targets:
       properties:
         CFBundleDisplayName: FPS Booster
         CFBundleShortVersionString: "2.0"
-        CFBundleVersion: "2"
+        CFBundleVersion: "3"
         UILaunchScreen: {}
         CADisableMinimumFrameDurationOnPhone: true
         UIRequiresFullScreen: true
@@ -34,7 +34,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.rovskin.fpsbooster
         PRODUCT_NAME: FPSBooster
         MARKETING_VERSION: "2.0"
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
