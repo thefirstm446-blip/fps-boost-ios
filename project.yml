@@ -16,6 +16,8 @@ targets:
       path: FPSBooster/Info.plist
       properties:
         CFBundleDisplayName: FPS Booster
+        CFBundleShortVersionString: "2.0"
+        CFBundleVersion: "2"
         UILaunchScreen: {}
         CADisableMinimumFrameDurationOnPhone: true
         UIRequiresFullScreen: true
